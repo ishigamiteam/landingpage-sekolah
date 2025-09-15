@@ -1,0 +1,492 @@
+      /* Reset & base */
+      * {
+          box-sizing: border-box;
+      }
+
+      body {
+          margin: 0;
+          font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+          background: #0a3d62;
+          color: #fff;
+          scroll-behavior: smooth;
+          line-height: 1.5;
+      }
+
+      a {
+          color: inherit;
+          text-decoration: none;
+          cursor: pointer;
+      }
+
+      img {
+          max-width: 100%;
+          display: block;
+      }
+
+      button {
+          cursor: pointer;
+          border: none;
+          font-family: inherit;
+      }
+
+      /* Background grid pattern */
+      body::before {
+          content: "";
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background-image: linear-gradient(rgba(255 255 255 / 0.05) 1px,
+                  transparent 1px),
+              linear-gradient(90deg, rgba(255 255 255 / 0.05) 1px, transparent 1px);
+          background-size: 40px 40px;
+          pointer-events: none;
+          z-index: 0;
+      }
+
+      /* Container */
+      .container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 1rem;
+          position: relative;
+          z-index: 1;
+      }
+
+      /* Header / Navbar */
+      header {
+          position: sticky;
+          top: 0;
+          background: #0a3d62;
+          border-bottom: 2px solid #f6b93b;
+          z-index: 1000;
+          box-shadow: 0 2px 5px rgb(0 0 0 / 0.3);
+      }
+
+      .navbar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          height: 60px;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 1rem;
+      }
+
+      .navbar .logo {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-weight: 700;
+          font-size: 1.25rem;
+          color: #f6b93b;
+          user-select: none;
+      }
+
+      .navbar .logo img {
+          height: 40px;
+          width: 40px;
+          object-fit: contain;
+      }
+
+      nav {
+          display: flex;
+          gap: 1.5rem;
+      }
+
+      nav a {
+          font-weight: 600;
+          font-size: 1rem;
+          padding: 0.5rem 0;
+          position: relative;
+          transition: color 0.3s ease;
+      }
+
+      nav a:hover,
+      nav a:focus {
+          color: #f6b93b;
+      }
+
+      /* Hamburger */
+      .hamburger {
+          display: none;
+          flex-direction: column;
+          justify-content: space-around;
+          width: 28px;
+          height: 22px;
+          border-radius: 5px;
+          cursor: pointer;
+          z-index: 1100;
+      }
+
+      .hamburger span {
+          display: block;
+          height: 3px;
+          background: #f6b93b;
+          border-radius: 2px;
+          transition: all 0.3s ease;
+      }
+
+      /* Hamburger active animation */
+      .hamburger.active span:nth-child(1) {
+          transform: rotate(45deg) translate(5px, 5px);
+      }
+
+      .hamburger.active span:nth-child(2) {
+          opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+          transform: rotate(-45deg) translate(5px, -5px);
+      }
+
+      /* Mobile nav */
+      @media (max-width: 768px) {
+          nav {
+              position: fixed;
+              top: 60px;
+              right: 0;
+              background: #0a3d62;
+              height: calc(100vh - 60px);
+              width: 220px;
+              flex-direction: column;
+              padding: 1rem 1.5rem;
+              gap: 1.5rem;
+              transform: translateX(100%);
+              transition: transform 0.3s ease;
+              box-shadow: -2px 0 8px rgb(0 0 0 / 0.5);
+          }
+
+          nav.open {
+              transform: translateX(0);
+          }
+
+          .hamburger {
+              display: flex;
+          }
+      }
+
+      /* Hero Section */
+      .hero {
+          min-height: 80vh;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          text-align: center;
+          padding: 2rem 1rem 4rem;
+          position: relative;
+          z-index: 1;
+      }
+
+      .hero .hero-logo {
+          width: 120px;
+          height: 120px;
+          margin-bottom: 1rem;
+          filter: drop-shadow(0 0 3px #f6b93b);
+      }
+
+      .hero h1 {
+          font-size: 2.5rem;
+          font-weight: 900;
+          margin: 0.25rem 0 0.5rem;
+          color: #f6b93b;
+          text-shadow: 1px 1px 3px #0008;
+      }
+
+      .hero h2 {
+          font-weight: 600;
+          font-size: 1.25rem;
+          margin: 0 0 1rem;
+          color: #fff;
+          text-shadow: 1px 1px 2px #0008;
+      }
+
+      .hero p {
+          max-width: 600px;
+          margin: 0 auto 2rem;
+          font-size: 1rem;
+          color: #e0e0e0;
+          text-shadow: 1px 1px 2px #0008;
+      }
+
+      .hero .btn-yellow {
+          background-color: #f6b93b;
+          color: #0a3d62;
+          font-weight: 700;
+          font-size: 1.1rem;
+          padding: 0.75rem 2rem;
+          border-radius: 30px;
+          box-shadow: 0 4px 8px rgb(246 185 59 / 0.6);
+          transition: background-color 0.3s ease;
+          user-select: none;
+      }
+
+      .hero .btn-yellow:hover,
+      .hero .btn-yellow:focus {
+          background-color: #d99a1a;
+          box-shadow: 0 6px 12px rgb(217 154 26 / 0.8);
+          outline: none;
+      }
+
+      /* Sections common */
+      section {
+          padding: 4rem 1rem 3rem;
+          max-width: 1200px;
+          margin: 0 auto;
+          position: relative;
+          z-index: 1;
+      }
+
+      section h2 {
+          font-size: 2rem;
+          font-weight: 800;
+          color: #f6b93b;
+          margin-bottom: 1.5rem;
+          text-align: center;
+          text-shadow: 1px 1px 3px #0008;
+      }
+
+      /* Jurusan Section */
+      .jurusan-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 1.5rem;
+      }
+
+      .jurusan-card {
+          background: #174a8f;
+          border-radius: 12px;
+          padding: 1.5rem 1.25rem;
+          box-shadow: 0 4px 8px rgb(0 0 0 / 0.3);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          transition: background-color 0.3s ease;
+      }
+
+      .jurusan-card:hover,
+      .jurusan-card:focus-within {
+          background: #1e5dbf;
+          outline: none;
+      }
+
+      .jurusan-icon {
+          font-size: 3rem;
+          color: #f6b93b;
+          margin-bottom: 1rem;
+          user-select: none;
+      }
+
+      .jurusan-name {
+          font-weight: 700;
+          font-size: 1.25rem;
+          margin-bottom: 0.5rem;
+          color: #fff;
+      }
+
+      .jurusan-desc {
+          font-size: 0.95rem;
+          color: #d0d9e6;
+      }
+
+      /* Syarat Section */
+      .syarat-list {
+          max-width: 700px;
+          margin: 0 auto;
+          list-style: none;
+          padding: 0;
+      }
+
+      .syarat-list li {
+          background: #174a8f;
+          margin-bottom: 1rem;
+          padding: 1rem 1.25rem;
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          box-shadow: 0 3px 6px rgb(0 0 0 / 0.25);
+          font-size: 1rem;
+          color: #e0e7f1;
+          user-select: none;
+      }
+
+      .syarat-list li .check-icon {
+          color: #f6b93b;
+          font-size: 1.5rem;
+          flex-shrink: 0;
+      }
+
+      /* Fasilitas Section */
+      .fasilitas-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 1.5rem;
+          max-width: 1100px;
+          margin: 0 auto;
+      }
+
+      .fasilitas-card {
+          background: #174a8f;
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: 0 4px 8px rgb(0 0 0 / 0.3);
+          display: flex;
+          flex-direction: column;
+          color: #fff;
+          user-select: none;
+      }
+
+      .fasilitas-card img {
+          width: 100%;
+          height: 160px;
+          object-fit: cover;
+          filter: brightness(0.85);
+          transition: filter 0.3s ease;
+      }
+
+      .fasilitas-card:hover img,
+      .fasilitas-card:focus-within img {
+          filter: brightness(1);
+      }
+
+      .fasilitas-desc {
+          padding: 1rem 1.25rem;
+          font-weight: 600;
+          font-size: 1.1rem;
+          background: #0f2e5a;
+      }
+
+      /* Kontak Section */
+      .kontak-wrapper {
+          max-width: 1100px;
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 2rem;
+      }
+
+      @media (max-width: 768px) {
+          .kontak-wrapper {
+              grid-template-columns: 1fr;
+          }
+      }
+
+      .kontak-info {
+          background: #174a8f;
+          border-radius: 12px;
+          padding: 1.5rem 2rem;
+          box-shadow: 0 4px 8px rgb(0 0 0 / 0.3);
+          color: #e0e7f1;
+          user-select: none;
+      }
+
+      .kontak-info h3 {
+          color: #f6b93b;
+          margin-top: 0;
+          margin-bottom: 1rem;
+          font-weight: 700;
+          font-size: 1.5rem;
+      }
+
+      .kontak-info p {
+          margin: 0.5rem 0;
+          font-size: 1rem;
+          line-height: 1.4;
+      }
+
+      .kontak-info a {
+          color: #f6b93b;
+          text-decoration: underline;
+      }
+
+      .kontak-map {
+          width: 100%;
+          height: 250px;
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: 0 4px 8px rgb(0 0 0 / 0.3);
+          margin-bottom: 1rem;
+      }
+
+      /* Kontak Form */
+      .kontak-form {
+          background: #174a8f;
+          border-radius: 12px;
+          padding: 1.5rem 2rem;
+          box-shadow: 0 4px 8px rgb(0 0 0 / 0.3);
+          color: #fff;
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+          user-select: none;
+      }
+
+      .kontak-form label {
+          font-weight: 600;
+          font-size: 1rem;
+          margin-bottom: 0.25rem;
+          display: block;
+      }
+
+      .kontak-form input,
+      .kontak-form textarea {
+          width: 100%;
+          padding: 0.5rem 0.75rem;
+          border-radius: 6px;
+          border: none;
+          font-size: 1rem;
+          font-family: inherit;
+          resize: vertical;
+      }
+
+      .kontak-form input:focus,
+      .kontak-form textarea:focus {
+          outline: 2px solid #f6b93b;
+          background: #eaf0f7;
+          color: #0a3d62;
+      }
+
+      .kontak-form textarea {
+          min-height: 100px;
+      }
+
+      .kontak-form button {
+          background-color: #f6b93b;
+          color: #0a3d62;
+          font-weight: 700;
+          font-size: 1.1rem;
+          padding: 0.75rem 1.5rem;
+          border-radius: 30px;
+          box-shadow: 0 4px 8px rgb(246 185 59 / 0.6);
+          transition: background-color 0.3s ease;
+          align-self: flex-start;
+          user-select: none;
+      }
+
+      .kontak-form button:hover,
+      .kontak-form button:focus {
+          background-color: #d99a1a;
+          box-shadow: 0 6px 12px rgb(217 154 26 / 0.8);
+          outline: none;
+      }
+
+      /* Scrollbar for desktop */
+      @media (hover: hover) {
+          ::-webkit-scrollbar {
+              width: 10px;
+          }
+
+          ::-webkit-scrollbar-track {
+              background: #0a3d62;
+          }
+
+          ::-webkit-scrollbar-thumb {
+              background-color: #f6b93b;
+              border-radius: 10px;
+              border: 2px solid #0a3d62;
+          }
+      }
